@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a246a">
+<title>معلومات الاتصال والشبكة</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background-color: #3a6ea5;
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    color: #000000;
+    margin: 0;
+    padding: 8px;
+  }
+
+  .window {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: #ece9d8;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.35);
+    padding: 2px;
+    overflow: hidden;
+  }
+
+  .title-bar {
+    background: linear-gradient(90deg, #0a246a, #3a6ea5);
+    color: #ffffff;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 11.5px;
+  }
+  .win-btns {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .win-btns span {
+    display: inline-block;
+    width: 15px;
+    height: 14px;
+    line-height: 12px;
+    text-align: center;
+    background: #ece9d8;
+    color: #000;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    font-size: 10px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 2px;
+    padding: 5px 5px 0;
+    border-bottom: 1px solid #ffffff;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 4px 9px;
+    background: #e3e0cf;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    cursor: pointer;
+    font-size: 11px;
+    user-select: none;
+  }
+  .tab.active {
+    background: #ece9d8;
+    font-weight: bold;
+    position: relative;
+    top: 1px;
+    border-bottom: 1px solid #ece9d8;
+  }
+
+  .content { padding: 6px; }
+
+  fieldset.group-box {
+    border: 1px solid #919b9c;
+    border-radius: 2px;
+    padding: 6px 7px 8px;
+    margin: 0 0 8px;
+    background: #ece9d8;
+    min-width: 0;
+  }
+  fieldset.group-box legend {
+    padding: 0 4px;
+    color: #003399;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 5px;
+  }
+  .row:last-child { margin-bottom: 0; }
+
+  .row-inline {
+    flex-wrap: nowrap;
+  }
+
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 5px;
+    align-items: center;
+  }
+  .sec-cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .sec-cell .lbl-sm {
+    width: auto;
+    min-width: 38px;
+    flex-shrink: 0;
+    font-size: 10.2px;
+  }
+  .sec-cell .box-mini {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3px 4px;
+    font-size: 10.2px;
+  }
+
+  .lbl { width: 92px; flex-shrink: 0; font-size: 10.8px; color: #111; }
+  .lbl-sm { width: 52px; flex-shrink: 0; font-size: 10.8px; color: #111; }
+
+  .box-input, select.box-select {
+    flex: 1 1 140px;
+    min-width: 0;
+    min-height: 24px;
+    padding: 3px 7px;
+    background-color: #ffffff;
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    font-family: Tahoma, sans-serif;
+    font-size: 11.2px;
+    color: #000000;
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+  }
+  .box-input.rtl { direction: rtl; text-align: right; }
+
+  .box-val {
+    flex: 1 1 120px;
+    min-width: 0;
+    min-height: 22px;
+    padding: 3px 6px;
+    background-color: #f4f3ee;
+    border-top: 1px solid #7a7a7a;
+    border-left: 1px solid #7a7a7a;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    font-size: 11px;
+    color: #000000;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .box-val.blue { color: #003399; font-weight: bold; }
+  .box-val.ok { color: #006600; font-weight: bold; }
+  .box-val.warn { color: #994c00; font-weight: bold; }
+  .box-val.err { color: #aa0000; font-weight: bold; }
+  .box-val.ltr { direction: ltr; text-align: left; unicode-bidi: isolate; }
+
+  .box-mini {
+    width: 78px;
+    flex-shrink: 0;
+    min-height: 22px;
+    padding: 3px 5px;
+    background-color: #f4f3ee;
+    border-top: 1px solid #7a7a7a;
+    border-left: 1px solid #7a7a7a;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    font-size: 10.8px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .box-mini.ltr { direction: ltr; unicode-bidi: isolate; }
+  .box-mini.ok { color: #006600; font-weight: bold; }
+  .box-mini.warn { color: #aa0000; font-weight: bold; }
+
+  .quality-bar {
+    height: 10px;
+    background: #d8d5c7;
+    border-top: 1px solid #7a7a7a;
+    border-left: 1px solid #7a7a7a;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .quality-fill {
+    height: 100%;
+    width: 0%;
+    background: #008000;
+    transition: width 0.25s ease;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .spark-wrap {
+    background: #f4f3ee;
+    border-top: 1px solid #7a7a7a;
+    border-left: 1px solid #7a7a7a;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    padding: 3px;
+    margin-top: 5px;
+    height: 44px;
+  }
+  .spark-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    background: #f4f3ee;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid #999;
+    padding: 3px 5px;
+    text-align: center;
+  }
+  table.matrix th {
+    background: #dcd8c4;
+    color: #003399;
+  }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 5px 2px 2px;
+    border-top: 1px solid #ffffff;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
+  button.cpuz-btn {
+    background: #ece9d8;
+    color: #000;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    padding: 4px 8px;
+    font-family: Tahoma, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  button.cpuz-btn:active {
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    background: #dcd8c4;
+  }
+
+  .status-strip {
+    margin-top: 6px;
+    padding: 3px 6px;
+    background: #f4f3ee;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+    font-size: 10.8px;
+    color: #222;
+    overflow-wrap: anywhere;
+  }
+
+  pre.json-box {
+    margin: 0;
+    padding: 8px;
+    background: #f4f3ee;
+    border-top: 1px solid #7a7a7a;
+    border-left: 1px solid #7a7a7a;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+    font-size: 11px;
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .history-item {
+    border: 1px solid #b5b2a3;
+    background: #e9e6d5;
+    padding: 5px;
+    margin-bottom: 5px;
+  }
+  .history-item:last-child { margin-bottom: 0; }
+
+  @media (max-width: 560px) {
+    body { padding: 4px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .sec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .sec-cell .lbl-sm { min-width: 32px; font-size: 9.6px; }
+    .sec-cell .box-mini { font-size: 9.6px; padding: 3px 3px; }
+    .lbl { width: 84px; font-size: 10.2px; }
+    .lbl-sm { width: 48px; font-size: 10.2px; }
+    .box-mini { width: 68px; font-size: 10.2px; }
+    button.cpuz-btn { padding: 4px 6px; font-size: 10.4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="title-bar">
+    <div class="win-btns">
+      <span>_</span>
+      <span>□</span>
+      <span>×</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('main', this)">الاتصال</div>
+    <div class="tab" onclick="switchTab('tools', this)">الأدوات</div>
+    <div class="tab" onclick="switchTab('history', this)">السجل</div>
+    <div class="tab" onclick="switchTab('client', this)">المتصفح والجهاز</div>
+    <div class="tab" onclick="switchTab('changes', this)">التغيرات والملاحظات</div>
+    <div class="tab" onclick="switchTab('json', this)">تقرير JSON</div>
+  </div>
+
+  <div class="content">
+‎    <!-- التبويب الرئيسي -->
+    <div id="tab-main">
+      <fieldset class="group-box">
+        <legend>ملاحظة الجلسة (تُحفظ مع السجل)</legend>
+        <div class="row row-inline">
+          <div class="lbl">الملاحظة</div>
+          <input type="text" id="session_note" class="box-input rtl" placeholder="مثال: على 5G أو بعد تغيير DNS">
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>الاستعلام عن النطاق ومسار DNS</legend>
+        <div class="row">
+          <div class="lbl">الرابط / النطاق</div>
+          <input type="text" id="domain_input" class="box-input" placeholder="https://example.com أو example.com" onkeydown="if(event.key==='Enter') lookupDomain()">
+          <button class="cpuz-btn" onclick="lookupDomain()">استخراج IP</button>
+          <button class="cpuz-btn" onclick="saveFavoriteDomain()">حفظ</button>
+        </div>
+        <div class="row" id="fav_domains_bar" style="display:none;"></div>
+        <div class="row row-inline">
+          <div class="lbl">عنوان IPv4</div>
+          <div class="box-val blue ltr" id="d_ipv4">...</div>
+          <div class="lbl-sm">البنق</div>
+          <div class="box-mini ltr" id="d_ping">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">عنوان IPv6</div>
+          <div class="box-val ltr" id="d_ipv6">...</div>
+          <div class="lbl-sm">DNSSEC</div>
+          <div class="box-mini" id="d_dnssec">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سلسلة CNAME</div>
+          <div class="box-val ltr" id="d_chain">...</div>
+          <div class="lbl-sm">TTL</div>
+          <div class="box-mini ltr" id="d_ttl">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">اتساق A/AAAA</div>
+          <div class="box-val" id="d_consistency">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">المالك</div>
+          <div class="box-val ltr" id="d_owner">...</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>معلومات الاتصال وفحص Dual-Stack</legend>
+        <div class="row row-inline">
+          <div class="lbl">حالة الاتصال</div>
+          <div class="box-val blue" id="f_status">جاري الفحص...</div>
+          <div class="lbl-sm">النوع</div>
+          <div class="box-mini ltr" id="f_type">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">المفضّل</div>
+          <div class="box-val ltr" id="f_prefer">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">IP الخارجي</div>
+          <div class="box-val blue ltr" id="f_ip">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">IPv4 المتاح</div>
+          <div class="box-val ltr" id="f_v4">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">IPv6 المتاح</div>
+          <div class="box-val ltr" id="f_v6">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">مزود الخدمة</div>
+          <div class="box-val ltr" id="f_isp">...</div>
+          <div class="lbl-sm">الجهاز</div>
+          <div class="box-mini" id="f_device">جاري التحديد...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">تحليل التوجيه</div>
+          <div class="box-val" id="f_routing">...</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>الموقع والجهة المشغلة واختبار السرعة المصغّر</legend>
+        <div class="row row-inline">
+          <div class="lbl">الموقع</div>
+          <div class="box-val" id="f_loc">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">الجهة المشغلة</div>
+          <div class="box-val ltr" id="f_org">...</div>
+          <div class="lbl-sm">المصدر</div>
+          <div class="box-mini ltr" id="f_source">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سرعة التنزيل</div>
+          <div class="box-val ltr" id="f_speed">غير مفحوص</div>
+          <button class="cpuz-btn" onclick="runDownloadProbe()">فحص سرعة مصغّر</button>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">المنطقة</div>
+          <div class="box-val ltr" id="f_tz">...</div>
+          <div class="lbl-sm">الإخفاء</div>
+          <div class="box-mini" id="f_mask">متوقف</div>
+        </div>
+      </fieldset>
+
+      <div class="grid-2">
+        <fieldset class="group-box" style="margin:0;">
+          <legend>زمن الاستجابة والاستقرار</legend>
+          <div class="row row-inline">
+            <div class="lbl-sm">المتوسط</div>
+            <div class="box-val ltr" id="f_avg">...</div>
+            <div class="lbl-sm">المدى</div>
+            <div class="box-mini ltr" id="f_spread">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">الأدنى</div>
+            <div class="box-val ltr" id="f_min">...</div>
+            <div class="lbl-sm">الأعلى</div>
+            <div class="box-mini ltr" id="f_max">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">التذبذب</div>
+            <div class="box-val ltr" id="f_jitter">...</div>
+            <div class="lbl-sm">النجاح</div>
+            <div class="box-mini ltr" id="f_success">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">التقييم</div>
+            <div class="box-val blue" id="f_rating">...</div>
+            <div class="lbl-sm">الفقدان</div>
+            <div class="box-mini ltr" id="f_loss">0%</div>
+          </div>
+          <div class="quality-bar" title="مؤشر جودة الاستقرار">
+            <div class="quality-fill" id="quality_fill"></div>
+          </div>
+          <div class="spark-wrap" title="مسار آخر العينات (ms)">
+            <svg id="spark_svg" viewBox="0 0 220 36" preserveAspectRatio="none"></svg>
+          </div>
+        </fieldset>
+
+        <fieldset class="group-box" style="margin:0;">
+          <legend>ملخص سريع وزمن المراحل</legend>
+          <div class="row row-inline">
+            <div class="lbl-sm">الوقت</div>
+            <div class="box-val" id="f_time">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">DoH DNS</div>
+            <div class="box-val ltr" id="f_stage_dns">...</div>
+            <div class="lbl-sm">HTTP</div>
+            <div class="box-mini ltr" id="f_stage_http">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">التغيّر</div>
+            <div class="box-val" id="f_chg_short">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">الملاحظات</div>
+            <div class="box-val" id="f_notes_short">...</div>
+          </div>
+          <div class="row row-inline">
+            <div class="lbl-sm">الوضع</div>
+            <div class="box-val" id="f_mode">قياسي</div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+‎    <!-- تبويب الأدوات -->
+    <div id="tab-tools" style="display:none;">
+      <fieldset class="group-box">
+        <legend>مصفوفة مقارنة أهداف متعددة (Multi-Target Latency)</legend>
+        <div class="row">
+          <div class="lbl">الرابط / النطاق</div>
+          <input type="text" id="tools_domain_input" class="box-input" placeholder="https://example.com أو example.com" onkeydown="if(event.key==='Enter') syncAndProbeHttps()">
+          <button class="cpuz-btn" onclick="syncAndProbeHttps()">فحص وصول HTTPS</button>
+          <button class="cpuz-btn" onclick="runLatencyMatrix()">تشغيل المصفوفة</button>
+        </div>
+        <div class="row row-inline">
+          <div class="box-val" id="https_probe_res">أدخل رابطاً أو نطاقاً ثم اضغط «فحص وصول HTTPS».</div>
+        </div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>الهدف</th>
+              <th>النوع</th>
+              <th>الزمن</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="matrix_body">
+            <tr><td colspan="4">لم يتم تشغيل المصفوفة بعد.</td></tr>
+          </tbody>
+        </table>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>سجلات DNS المتقدمة وأمان البريد (SPF / DMARC / DKIM)</legend>
+        <div class="row row-inline">
+          <div class="lbl">فحص شامل</div>
+          <button class="cpuz-btn" onclick="lookupExtraDns()">فحص الكل للرابط المدخل</button>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">DKIM Selector</div>
+          <input type="text" id="dkim_selector" class="box-input" value="default" placeholder="default / s1 / selector1">
+          <button class="cpuz-btn" onclick="checkDkim()">فحص DKIM</button>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سجلات MX</div>
+          <div class="box-val ltr" id="dns_mx">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سجلات NS</div>
+          <div class="box-val ltr" id="dns_ns">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سجلات TXT</div>
+          <div class="box-val ltr" id="dns_txt">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">سجلات CAA</div>
+          <div class="box-val ltr" id="dns_caa">...</div>
+        </div>
+        <div class="sec-grid">
+          <div class="sec-cell">
+            <div class="lbl-sm">SPF</div>
+            <div class="box-mini" id="sec_spf">غير مفحوص</div>
+          </div>
+          <div class="sec-cell">
+            <div class="lbl-sm">DMARC</div>
+            <div class="box-mini" id="sec_dmarc">غير مفحوص</div>
+          </div>
+          <div class="sec-cell">
+            <div class="lbl-sm">DKIM</div>
+            <div class="box-mini" id="sec_dkim">غير مفحوص</div>
+          </div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">تنبيه الاتساق</div>
+          <div class="box-val" id="sec_consistency">...</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>مقارنة DNS وجاهزية DoH</legend>
+        <div class="row">
+          <button class="cpuz-btn" onclick="compareDnsResolvers()">مقارنة الرابط الحالي</button>
+          <button class="cpuz-btn" onclick="checkDohReachability()">فحص جاهزية DoH</button>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">الحالة</div>
+          <div class="box-val" id="cmp_status">تطابق/اختلاف التوجيه بين الخادمين</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">Google DNS</div>
+          <div class="box-val ltr" id="cmp_google">...</div>
+          <div class="box-mini ltr" id="cmp_google_ms">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">Cloudflare</div>
+          <div class="box-val ltr" id="cmp_cf">...</div>
+          <div class="box-mini ltr" id="cmp_cf_ms">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">حالة DoH</div>
+          <div class="box-val ltr" id="doh_reach">...</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>فحص عكسي سريع للـ IP</legend>
+        <div class="row row-inline">
+          <div class="lbl">عنوان IP</div>
+          <input type="text" id="ptr_input" class="box-input" placeholder="1.1.1.1">
+          <button class="cpuz-btn" onclick="lookupReversePtr()">PTR / مالك</button>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">الاسم العكسي</div>
+          <div class="box-val ltr" id="ptr_result">...</div>
+        </div>
+      </fieldset>
+    </div>
+
+‎    <!-- تبويب السجل ومقارنة السجلين -->
+    <div id="tab-history" style="display:none;">
+      <fieldset class="group-box">
+        <legend>مقارنة فحصين (Snapshot Diff)</legend>
+        <div class="row">
+          <select id="diff_a" class="box-select"></select>
+          <select id="diff_b" class="box-select"></select>
+          <button class="cpuz-btn" onclick="compareSnapshots()">مقارنة</button>
+        </div>
+        <div class="row row-inline">
+          <div class="box-val" id="diff_result">اختر فحصين للمقارنة بعد توفر سجلين على الأقل.</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>سجل آخر الفحوصات (حتى 15)</legend>
+        <div class="row">
+          <button class="cpuz-btn" onclick="exportHistoryCsv()">تصدير CSV</button>
+          <button class="cpuz-btn" onclick="clearHistory()">مسح السجل</button>
+        </div>
+        <div id="history_list">
+          <div class="box-val">لا يوجد سجل محفوظ بعد.</div>
+        </div>
+      </fieldset>
+    </div>
+
+‎    <!-- تبويب المتصفح والجهاز -->
+    <div id="tab-client" style="display:none;">
+      <fieldset class="group-box">
+        <legend>تفاصيل المتصفح والنظام</legend>
+        <div class="row row-inline">
+          <div class="lbl">الجهاز</div>
+          <div class="box-val" id="c_device">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">حالة الشبكة</div>
+          <div class="box-val" id="c_online">...</div>
+          <div class="lbl-sm">النوع</div>
+          <div class="box-mini ltr" id="c_nettype">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">اللغة</div>
+          <div class="box-val ltr" id="c_lang">...</div>
+          <div class="lbl-sm">اللمس</div>
+          <div class="box-mini" id="c_touch">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">المنطقة</div>
+          <div class="box-val ltr" id="c_tz">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">الأبعاد</div>
+          <div class="box-val ltr" id="c_screen">...</div>
+        </div>
+        <div class="row row-inline">
+          <div class="lbl">User-Agent</div>
+          <div class="box-val ltr" id="c_ua">...</div>
+        </div>
+      </fieldset>
+    </div>
+
+‎    <!-- تبويب التغيرات والملاحظات -->
+    <div id="tab-changes" style="display:none;">
+      <fieldset class="group-box">
+        <legend>تغيرات الشبكة</legend>
+        <div id="changes_boxes">
+          <div class="box-val">لا توجد بيانات بعد.</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group-box">
+        <legend>ملاحظات الاتصال</legend>
+        <div id="notes_boxes">
+          <div class="box-val">لا توجد ملاحظات.</div>
+        </div>
+      </fieldset>
+    </div>
+
+‎    <!-- تبويب JSON -->
+    <div id="tab-json" style="display:none;">
+      <fieldset class="group-box">
+        <legend>مخرجات JSON</legend>
+        <pre class="json-box" id="json_pre">{}</pre>
+      </fieldset>
+    </div>
+
+    <div class="footer-bar">
+      <div class="btn-group">
+        <button class="cpuz-btn" onclick="runDiagnostics(true)">تحديث</button>
+        <button class="cpuz-btn" onclick="toggleAutoRefresh()" id="auto_btn">تلقائي: إيقاف</button>
+        <button class="cpuz-btn" onclick="toggleSound()" id="sound_btn">الصوت: إيقاف</button>
+        <button class="cpuz-btn" onclick="toggleMask()">إخفاء</button>
+        <button class="cpuz-btn" onclick="copySupportSummary()">ملخص نصي</button>
+        <button class="cpuz-btn" onclick="copyReport()">نسخ JSON</button>
+        <button class="cpuz-btn" onclick="downloadReport()">تحميل</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status_bar">جاهز للفحص...</div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "netz_cpuz_ar_v18";
+const HISTORY_KEY = "netz_cpuz_history_v8";
+const SPARK_KEY = "netz_cpuz_spark_v1";
+const STATS_KEY = "netz_cpuz_stats_v1";
+const FAV_KEY = "netz_cpuz_favs_v6";
+let maskSensitive = false;
+let soundEnabled = false;
+let audioCtx = null;
+let lastReport = null;
+let lastDomainLookup = null;
+let lastExtraDns = null;
+let lastDnsCompare = null;
+let lastDohCheck = null;
+let lastSpeedProbe = null;
+let lastMatrix = null;
+let autoTimer = null;
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("sound_btn").textContent = soundEnabled ? "الصوت: تشغيل" : "الصوت: إيقاف";
+  if (soundEnabled) playDialupHandshake();
+  setBox("status_bar", soundEnabled ? "تم تفعيل صوت الاتصال الكلاسيكي." : "تم كتم صوت الاتصال.");
+}
+
+function playDialupHandshake() {
+  if (!soundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const tones = [
+      { f: 1080, t: 0.00, d: 0.12, type: "sine" },
+      { f: 1220, t: 0.14, d: 0.12, type: "sine" },
+      { f: 1650, t: 0.30, d: 0.22, type: "triangle" },
+      { f: 2100, t: 0.56, d: 0.24, type: "sine" },
+      { f: 1350, t: 0.84, d: 0.16, type: "triangle" },
+      { f: 1850, t: 1.04, d: 0.28, type: "sawtooth" }
+    ];
+    tones.forEach(n => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = n.type;
+      osc.frequency.setValueAtTime(n.f, now + n.t);
+      gain.gain.setValueAtTime(0.0008, now + n.t);
+      gain.gain.exponentialRampToValueAtTime(n.type === "sawtooth" ? 0.016 : 0.032, now + n.t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + n.t);
+      osc.stop(now + n.t + n.d + 0.02);
+    });
+    const bufLen = Math.floor(audioCtx.sampleRate * 0.55);
+    const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuf;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1750, now + 0.35);
+    filter.Q.setValueAtTime(1.4, now + 0.35);
+    const nGain = audioCtx.createGain();
+    nGain.gain.setValueAtTime(0.0008, now + 0.35);
+    nGain.gain.exponentialRampToValueAtTime(0.025, now + 0.45);
+    nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.92);
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(audioCtx.destination);
+    noise.start(now + 0.35);
+    noise.stop(now + 0.95);
+  } catch (_) {}
+}
+
+function playConnectChime() {
+  if (!soundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    [880, 1174.66].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.03, now + idx * 0.08 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.16);
+    });
+  } catch (_) {}
+}
+
+function playAlertBeep() {
+  if (!soundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(420, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.02, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+  } catch (_) {}
+}
+
+function detectDevice() {
+  const ua = navigator.userAgent || "";
+  const platform = navigator.platform || "";
+  const uadPlatform = navigator.userAgentData?.platform || "";
+  const combined = `${ua} ${platform} ${uadPlatform}`;
+  if (/iPhone/i.test(ua)) return "آيفون";
+  if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "آيباد";
+  if (/iPod/i.test(ua)) return "آيبود";
+  if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? "أندرويد (هاتف)" : "أندرويد (لوحي)";
+  if (/Windows Phone/i.test(ua)) return "ويندوز فون";
+  if (/Win(32|64|dows)?/i.test(combined)) return "ويندوز";
+  if (/Mac|Macintosh|MacIntel|MacPPC|Mac68K/i.test(combined)) return "ماك";
+  if (/CrOS/i.test(ua)) return "كروم بوك";
+  if (/Linux|X11/i.test(combined)) return "لينكس";
+  return "غير معروف";
+}
+
+function setBox(id, text, extraClass = null) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.title = text;
+  if (extraClass !== null) {
+    el.classList.remove("ok", "warn", "err");
+    if (extraClass) el.classList.add(extraClass);
+  }
+}
+
+function switchTab(name, tabEl) {
+  ["main", "tools", "history", "client", "changes", "json"].forEach(n => {
+    document.getElementById(`tab-${n}`).style.display = name === n ? "block" : "none";
+  });
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  if (tabEl) tabEl.classList.add("active");
+  if (name === "tools") {
+    const mainVal = document.getElementById("domain_input").value.trim();
+    const toolsEl = document.getElementById("tools_domain_input");
+    if (mainVal && !toolsEl.value.trim()) toolsEl.value = mainVal;
+  }
+  if (name === "client") renderClientInfo();
+  if (name === "history") renderHistory();
+}
+
+function getActiveDomainInput() {
+  const toolsEl = document.getElementById("tools_domain_input");
+  const mainEl = document.getElementById("domain_input");
+  const val = (toolsEl && toolsEl.value.trim()) || (mainEl && mainEl.value.trim()) || "";
+  const cleaned = cleanDomain(val);
+  if (cleaned) {
+    mainEl.value = cleaned;
+    if (toolsEl) toolsEl.value = cleaned;
+  }
+  return cleaned;
+}
+
+function fetchWithTimeout(url, timeoutMs = 4500, headers = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { cache: "no-store", signal: controller.signal, headers })
+    .finally(() => clearTimeout(timer));
+}
+
+function cleanDomain(raw) {
+  return String(raw || "")
+    .trim()
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//i, "")
+    .split("/")[0].split("?")[0].split("#")[0].split(":")[0]
+    .replace(/\.+$/, "")
+    .trim()
+    .toLowerCase();
+}
+
+function isValidDomain(d) {
+  return /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(d);
+}
+
+function getFavoriteDomains() {
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (_) { return []; }
+}
+function renderFavoriteDomains() {
+  const bar = document.getElementById("fav_domains_bar");
+  const favs = getFavoriteDomains();
+  if (!favs.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  bar.style.display = "flex";
+  bar.innerHTML = favs.map(d => `<button class="cpuz-btn" onclick="quickDomain('${d}')">${d}</button>`).join("")
+    + `<button class="cpuz-btn" onclick="clearFavoriteDomains()">مسح المفضّلة</button>`;
+}
+function saveFavoriteDomain() {
+  const d = cleanDomain(document.getElementById("domain_input").value);
+  if (!d || !isValidDomain(d)) { setBox("status_bar", "أدخل نطاقاً أو رابطاً صحيحاً لحفظه."); return; }
+  const favs = getFavoriteDomains();
+  if (!favs.includes(d)) {
+    favs.unshift(d);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs.slice(0, 6))); } catch (_) {}
+  }
+  renderFavoriteDomains();
+  setBox("status_bar", `تم حفظ ${d} ضمن المفضّلة.`);
+}
+function clearFavoriteDomains() {
+  try { localStorage.removeItem(FAV_KEY); } catch (_) {}
+  renderFavoriteDomains();
+}
+
+async function querySingleResolver(resolver, domain, type, withDnssec = true) {
+  const isCf = resolver === "cloudflare";
+  const cdParam = withDnssec ? "&do=true" : "";
+  const url = isCf
+    ? `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(type)}${cdParam}`
+    : `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(type)}${cdParam}`;
+  const t0 = performance.now();
+  const hdrs = isCf ? { Accept: "application/dns-json" } : {};
+  const res = await fetchWithTimeout(url, 4500, hdrs);
+  const ms = Math.round(performance.now() - t0);
+  if (!res.ok) throw new Error("dns http error");
+  const data = await res.json();
+  const answers = Array.isArray(data.Answer) ? data.Answer : [];
+  return { answers, ms, ad: Boolean(data.AD) };
+}
+
+async function queryDnsGeneric(domain, type) {
+  try {
+    return await querySingleResolver("google", domain, type, true);
+  } catch (_) {
+    try {
+      return await querySingleResolver("cloudflare", domain, type, true);
+    } catch (__) {
+      return { answers: [], ms: null, ad: false };
+    }
+  }
+}
+
+async function lookupIpOwner(ip) {
+  if (!ip) return "غير متوفر";
+  try {
+    const res = await fetchWithTimeout(`https://ipwho.is/${encodeURIComponent(ip)}`, 4000);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.success !== false) {
+        const asn = d.connection?.asn ? `AS${d.connection.asn} ` : "";
+        const owner = d.connection?.org || d.connection?.isp;
+        if (owner) return `${asn}${String(owner).trim()}`;
+      }
+    }
+  } catch (_) {}
+  try {
+    const res = await fetchWithTimeout(`https://rdap.arin.net/registry/ip/${encodeURIComponent(ip)}`, 4500);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.name) return String(d.name).trim();
+    }
+  } catch (_) {}
+  return "غير متوفر";
+}
+
+function quickDomain(domain) {
+  document.getElementById("domain_input").value = domain;
+  document.getElementById("tools_domain_input").value = domain;
+  lookupDomain();
+}
+
+async function lookupDomain() {
+  const domain = cleanDomain(document.getElementById("domain_input").value);
+  if (!domain || !isValidDomain(domain)) {
+    setBox("status_bar", "أدخل اسم نطاق أو رابط صحيح أولاً.");
+    return;
+  }
+  document.getElementById("domain_input").value = domain;
+  document.getElementById("tools_domain_input").value = domain;
+  setBox("d_ipv4", "جاري الاستعلام...");
+  setBox("d_ipv6", "جاري الاستعلام...");
+  setBox("d_ping", "...");
+  setBox("d_dnssec", "...");
+  setBox("d_chain", "...");
+  setBox("d_ttl", "...");
+  setBox("d_consistency", "...");
+  setBox("d_owner", "جاري البحث...");
+
+  const [r4, r6] = await Promise.all([
+    queryDnsGeneric(domain, "A"),
+    queryDnsGeneric(domain, "AAAA")
+  ]);
+
+  const cnames = r4.answers.filter(a => a.type === 5).map(a => String(a.data).replace(/\.$/, ""));
+  const aRecs = r4.answers.filter(a => a.type === 1);
+  const aaaaRecs = r6.answers.filter(a => a.type === 28);
+  const ips4 = aRecs.map(a => String(a.data).trim());
+  const ips6 = aaaaRecs.map(a => String(a.data).trim());
+  const ttlVal = aRecs[0]?.TTL ?? aaaaRecs[0]?.TTL ?? null;
+  const dnssecValid = r4.ad || r6.ad;
+  const pingMs = r4.ms ?? r6.ms;
+
+  let consistencyText = "متسق (Dual-Stack)";
+  let consClass = "ok";
+  if (ips4.length && !ips6.length) { consistencyText = "IPv4 فقط (لا يوجد سجل AAAA)"; consClass = ""; }
+  else if (!ips4.length && ips6.length) { consistencyText = "تنبيه: IPv6 فقط (قد لا يعمل على شبكات IPv4)"; consClass = "warn"; }
+  else if (!ips4.length && !ips6.length) { consistencyText = "لا توجد سجلات A أو AAAA"; consClass = "err"; }
+
+  setBox("d_ipv4", ips4.length ? ips4.join(", ") : "غير متوفر");
+  setBox("d_ipv6", ips6.length ? ips6.join(", ") : "غير متوفر");
+  setBox("d_ping", pingMs !== null ? `${pingMs} ms` : "غير متاح");
+  setBox("d_dnssec", dnssecValid ? "موقّع" : "غير مؤكد", dnssecValid ? "ok" : "warn");
+  setBox("d_chain", cnames.length ? `${domain} → ${cnames.join(" → ")}` : "مباشر (لا يوجد CNAME)");
+  setBox("d_ttl", ttlVal !== null ? `${ttlVal}s` : "-");
+  setBox("d_consistency", consistencyText, consClass);
+
+  const primaryIp = ips4[0] || ips6[0] || null;
+  const owner = primaryIp ? await lookupIpOwner(primaryIp) : "غير متوفر";
+  setBox("d_owner", owner);
+
+  lastDomainLookup = { domain, ipv4: ips4, ipv6: ips6, cnames, ttl: ttlVal, dnssec: dnssecValid, consistency: consistencyText, owner, dnsLatencyMs: pingMs };
+  updateJsonView();
+  setBox("status_bar", `اكتمل فحص ${domain} (${pingMs ?? "-"} ms)`);
+}
+
+async function runDownloadProbe() {
+  setBox("f_speed", "جاري القياس...");
+  try {
+    const bytes = 250000;
+    const t0 = performance.now();
+    const res = await fetchWithTimeout(`https://speed.cloudflare.com/__down?bytes=${bytes}&t=${Date.now()}`, 8000);
+    if (!res.ok) throw new Error("http error");
+    const blob = await res.blob();
+    const sec = Math.max((performance.now() - t0) / 1000, 0.01);
+    const mbps = ((blob.size * 8) / (sec * 1000000)).toFixed(2);
+    const kb = Math.round(blob.size / 1024);
+    setBox("f_speed", `${mbps} Mbps  (${kb} KB / ${sec.toFixed(2)}s)`, "ok");
+    lastSpeedProbe = { bytes: blob.size, seconds: Number(sec.toFixed(2)), mbps: Number(mbps) };
+    updateJsonView();
+    setBox("status_bar", `اكتمل اختبار السرعة المصغّر: ${mbps} Mbps`);
+  } catch (_) {
+    setBox("f_speed", "تعذر القياس (CORS أو حجب)", "warn");
+    setBox("status_bar", "تعذر إتمام اختبار السرعة المصغّر.");
+  }
+}
+
+async function runLatencyMatrix() {
+  const body = document.getElementById("matrix_body");
+  body.innerHTML = `<tr><td colspan="4">جاري قياس الأهداف...</td></tr>`;
+  const customDomain = getActiveDomainInput();
+  const targets = [
+    { name: "Google DoH", type: "DNS/HTTPS", fn: () => querySingleResolver("google", "example.com", "A", false) },
+    { name: "Cloudflare DoH", type: "DNS/HTTPS", fn: () => querySingleResolver("cloudflare", "example.com", "A", false) },
+    { name: "api.ipify.org", type: "HTTP API", fn: async () => { const t0 = performance.now(); await fetchWithTimeout(`https://api.ipify.org?format=json&t=${Date.now()}`, 4000); return { ms: Math.round(performance.now() - t0) }; } }
+  ];
+  if (customDomain && isValidDomain(customDomain)) {
+    targets.push({ name: customDomain, type: "DNS Lookup", fn: () => queryDnsGeneric(customDomain, "A") });
+  }
+
+  const rows = [];
+  for (const t of targets) {
+    try {
+      const r = await t.fn();
+      const ms = r.ms ?? null;
+      const st = ms !== null ? (ms < 150 ? "ممتاز" : ms < 350 ? "متوسط" : "بطيء") : "متعذر";
+      rows.push({ name: t.name, type: t.type, ms, status: st });
+    } catch (_) {
+      rows.push({ name: t.name, type: t.type, ms: null, status: "متعذر" });
+    }
+  }
+  body.innerHTML = rows.map(r => `<tr><td style="direction:ltr;unicode-bidi:isolate">${r.name}</td><td>${r.type}</td><td style="direction:ltr;unicode-bidi:isolate">${r.ms !== null ? r.ms + " ms" : "-"}</td><td>${r.status}</td></tr>`).join("");
+  lastMatrix = rows;
+  updateJsonView();
+  setBox("status_bar", "اكتملت مصفوفة مقارنة الأهداف.");
+}
+
+async function syncAndProbeHttps() {
+  const domain = getActiveDomainInput();
+  if (!domain || !isValidDomain(domain)) {
+    setBox("https_probe_res", "أدخل رابطاً أو نطاقاً صحيحاً أولاً.", "warn");
+    return;
+  }
+  setBox("https_probe_res", `جاري اختبار الوصول عبر HTTPS إلى ${domain}...`);
+  const t0 = performance.now();
+  try {
+    await fetchWithTimeout(`https://${domain}/`, 5000);
+    const ms = Math.round(performance.now() - t0);
+    setBox("https_probe_res", `${domain}: قابل للوصول (${ms} ms)`, "ok");
+  } catch (e) {
+    const ms = Math.round(performance.now() - t0);
+    const msg = e.name === "AbortError"
+      ? `${domain}: انتهت المهلة (قد يكون بطيئاً أو محجوباً)`
+      : `${domain}: تعذر الوصول المباشر أو مقيد بـ CORS (${ms} ms)`;
+    setBox("https_probe_res", msg, "warn");
+  }
+}
+
+async function checkDkim() {
+  const domain = getActiveDomainInput();
+  if (!domain || !isValidDomain(domain)) { setBox("sec_dkim", "أدخل نطاقاً"); return; }
+  const selector = (document.getElementById("dkim_selector").value || "default").trim();
+  setBox("sec_dkim", "...");
+  const res = await queryDnsGeneric(`${selector}._domainkey.${domain}`, "TXT");
+  const found = res.answers.some(a => a.type === 16 && /v=DKIM1|k=rsa|p=/i.test(String(a.data)));
+  setBox("sec_dkim", found ? `موجود (${selector})` : "غير موجود", found ? "ok" : "warn");
+}
+
+async function lookupExtraDns() {
+  const domain = getActiveDomainInput();
+  if (!domain || !isValidDomain(domain)) { setBox("status_bar", "أدخل رابطاً أو نطاقاً صحيحاً أولاً."); return; }
+  setBox("dns_mx", "جاري الفحص...");
+  setBox("dns_ns", "جاري الفحص...");
+  setBox("dns_txt", "جاري الفحص...");
+  setBox("dns_caa", "جاري الفحص...");
+  const [mxRes, nsRes, txtRes, caaRes, dmarcRes] = await Promise.all([
+    queryDnsGeneric(domain, "MX"),
+    queryDnsGeneric(domain, "NS"),
+    queryDnsGeneric(domain, "TXT"),
+    queryDnsGeneric(domain, "CAA"),
+    queryDnsGeneric(`_dmarc.${domain}`, "TXT")
+  ]);
+  const mx = mxRes.answers.filter(a => a.type === 15).map(a => a.data).slice(0, 4);
+  const ns = nsRes.answers.filter(a => a.type === 2).map(a => a.data).slice(0, 4);
+  const txtAll = txtRes.answers.filter(a => a.type === 16).map(a => String(a.data));
+  const caa = caaRes.answers.filter(a => a.type === 257).map(a => String(a.data)).slice(0, 3);
+  const dmarcAll = dmarcRes.answers.filter(a => a.type === 16).map(a => String(a.data));
+  const hasSpf = txtAll.some(t => /v=spf1/i.test(t));
+  const hasDmarc = dmarcAll.some(t => /v=DMARC1/i.test(t));
+  let consistency = "متناسق", cClass = "ok";
+  if (mx.length && (!hasSpf || !hasDmarc)) {
+    consistency = `تنبيه: يوجد MX لكن ينقص (${[!hasSpf ? "SPF" : "", !hasDmarc ? "DMARC" : ""].filter(Boolean).join(" و ")})`;
+    cClass = "warn";
+  } else if (!mx.length && !hasSpf && !hasDmarc) {
+    consistency = "لا توجد إعدادات بريد نشطة"; cClass = "";
+  }
+  setBox("dns_mx", mx.length ? mx.join(" | ") : "غير متوفر");
+  setBox("dns_ns", ns.length ? ns.join(" | ") : "غير متوفر");
+  setBox("dns_txt", txtAll.length ? txtAll.slice(0, 3).join(" | ") : "غير متوفر");
+  setBox("dns_caa", caa.length ? caa.join(" | ") : "غير متوفر");
+  setBox("sec_spf", hasSpf ? "موجود" : "مفقود", hasSpf ? "ok" : "warn");
+  setBox("sec_dmarc", hasDmarc ? "موجود" : "مفقود", hasDmarc ? "ok" : "warn");
+  setBox("sec_consistency", consistency, cClass);
+  await checkDkim();
+  lastExtraDns = { domain, mx, ns, txt: txtAll.slice(0, 3), caa, spf: hasSpf, dmarc: hasDmarc, consistency };
+  updateJsonView();
+}
+
+async function compareDnsResolvers() {
+  const domain = getActiveDomainInput();
+  if (!domain || !isValidDomain(domain)) { setBox("cmp_status", "أدخل رابطاً أو نطاقاً صحيحاً أولاً.", "warn"); return; }
+  setBox("cmp_google", "..."); setBox("cmp_cf", "...");
+  let gIps = [], gMs = null, cIps = [], cMs = null;
+  await Promise.all([
+    querySingleResolver("google", domain, "A", false).then(r => { gIps = r.answers.filter(a => a.type === 1).map(a => a.data).sort(); gMs = r.ms; }).catch(() => {}),
+    querySingleResolver("cloudflare", domain, "A", false).then(r => { cIps = r.answers.filter(a => a.type === 1).map(a => a.data).sort(); cMs = r.ms; }).catch(() => {})
+  ]);
+  setBox("cmp_google", gIps.length ? gIps.join(", ") : "غير متاح");
+  setBox("cmp_google_ms", gMs !== null ? `${gMs} ms` : "-");
+  setBox("cmp_cf", cIps.length ? cIps.join(", ") : "غير متاح");
+  setBox("cmp_cf_ms", cMs !== null ? `${cMs} ms` : "-");
+  const match = gIps.length && cIps.length && gIps.join(",") === cIps.join(",");
+  setBox("cmp_status", (!gIps.length || !cIps.length) ? "تعذرت المقارنة الكاملة" : (match ? "متطابق" : "مختلف (CDN/Geo-DNS أو انتشار)"), match ? "ok" : "warn");
+  lastDnsCompare = { domain, google: { ips: gIps, ms: gMs }, cloudflare: { ips: cIps, ms: cMs }, match };
+  updateJsonView();
+}
+
+async function checkDohReachability() {
+  setBox("doh_reach", "جاري الفحص...");
+  const check = async (name, fn) => { try { const r = await fn(); return `${name}: متاح (${r.ms} ms)`; } catch (_) { return `${name}: متعذر`; } };
+  const [g, c] = await Promise.all([
+    check("Google", () => querySingleResolver("google", "example.com", "A", false)),
+    check("Cloudflare", () => querySingleResolver("cloudflare", "example.com", "A", false))
+  ]);
+  setBox("doh_reach", `${g}  |  ${c}`);
+  lastDohCheck = { checkedAt: new Date().toISOString(), google: g, cloudflare: c };
+  updateJsonView();
+}
+
+async function lookupReversePtr() {
+  const ip = (document.getElementById("ptr_input").value || "").trim();
+  if (!ip) { setBox("status_bar", "أدخل عنوان IP للفحص العكسي."); return; }
+  setBox("ptr_result", "جاري البحث...");
+  let ptrName = "غير متوفر";
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) {
+    const rev = ip.split(".").reverse().join(".") + ".in-addr.arpa";
+    const res = await queryDnsGeneric(rev, "PTR");
+    const ptr = res.answers.filter(a => a.type === 12).map(a => a.data);
+    if (ptr.length) ptrName = ptr.join(", ");
+  }
+  const owner = await lookupIpOwner(ip);
+  setBox("ptr_result", `${ptrName}  |  المالك: ${owner}`);
+}
+
+async function checkDualStack() {
+  let v4 = null, v6 = null;
+  await Promise.all([
+    fetchWithTimeout("https://api.ipify.org?format=json", 3500).then(r => r.json()).then(d => { v4 = d?.ip || null; }).catch(() => {}),
+    fetchWithTimeout("https://api64.ipify.org?format=json", 3500).then(r => r.json()).then(d => { if (d?.ip && d.ip.includes(":")) v6 = d.ip; }).catch(() => {})
+  ]);
+  const prefer = (v6 && !v4) ? "IPv6 فقط" : (v6 && v4 ? "Dual-Stack (IPv4/IPv6)" : (v4 ? "IPv4 فقط" : "غير متصل"));
+  return { v4, v6, prefer };
+}
+
+function analyzeRoutingHint(isp, org) {
+  const text = `${isp} ${org}`.toLowerCase();
+  if (/mullvad|proton|nordvpn|expressvpn|surfshark|cyberghost|ivpn|windscribe|warp|wireguard|socks|proxy/.test(text)) {
+    return "احتمال استخدام VPN أو Proxy";
+  }
+  if (/\b(cloudflare|fastly|akamai|cloudfront|incapsula|sucuri|imperva)\b/.test(text) && !/telecom|stc|mobily|zain|saudi/i.test(text)) {
+    return "توجيه عبر شبكة CDN/Edge";
+  }
+  return "توجيه قياسي عبر مزود الإنترنت";
+}
+
+function updateQualityBar(avg, jitter, lossStr) {
+  const fill = document.getElementById("quality_fill");
+  const loss = parseInt(String(lossStr).replace("%", ""), 10) || 0;
+  if (avg === null) { fill.style.width = "15%"; fill.style.background = "#aa0000"; return; }
+  if (loss > 15 || avg >= 300 || (jitter !== null && jitter >= 80)) {
+    fill.style.width = "35%"; fill.style.background = "#cc3300";
+    if (autoTimer) playAlertBeep();
+  } else if (loss > 0 || avg >= 120 || (jitter !== null && jitter >= 30)) {
+    fill.style.width = "68%"; fill.style.background = "#d49b00";
+  } else {
+    fill.style.width = "100%"; fill.style.background = "#008000";
+  }
+}
+
+function maskValue(val) {
+  if (!maskSensitive || !val || val === "غير متوفر" || val === "-" || val === "غير متاح") return val;
+  if (val.includes(".")) {
+    const parts = val.split(".");
+    return parts.length === 4 ? `${parts[0]}.${parts[1]}.***.***` : "***";
+  }
+  if (val.includes(":")) {
+    const parts = val.split(":");
+    return `${parts.slice(0, 2).join(":")}:***`;
+  }
+  return val.length > 3 ? val.slice(0, 2) + "***" : "***";
+}
+
+function classifyLatency(ms) {
+  if (ms === null || Number.isNaN(ms)) return "غير متاح";
+  if (ms < 120) return "ممتاز";
+  if (ms < 300) return "متوسط";
+  return "بطيء";
+}
+
+function updateSparkline(newSamples) {
+  let hist = [];
+  try { hist = JSON.parse(localStorage.getItem(SPARK_KEY) || "[]"); } catch (_) {}
+  hist = [...hist, ...newSamples].slice(-20);
+  try { localStorage.setItem(SPARK_KEY, JSON.stringify(hist)); } catch (_) {}
+  const svg = document.getElementById("spark_svg");
+  if (!svg || !hist.length) return;
+  const maxV = Math.max(...hist, 100), minV = Math.min(...hist, 0), range = Math.max(maxV - minV, 1);
+  const stepX = hist.length > 1 ? 216 / (hist.length - 1) : 216;
+  const pts = hist.map((v, i) => `${(2 + i * stepX).toFixed(1)},${(33 - ((v - minV) / range) * 28).toFixed(1)}`).join(" ");
+  svg.innerHTML = `<polyline fill="none" stroke="#003399" stroke-width="1.6" points="${pts}" />`;
+}
+
+function updateCumulativeLoss(okCount, totalCount) {
+  let st = { ok: 0, total: 0 };
+  try { st = JSON.parse(localStorage.getItem(STATS_KEY) || '{"ok":0,"total":0}'); } catch (_) {}
+  st.ok += okCount; st.total += totalCount;
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch (_) {}
+  return `${st.total ? Math.round(((st.total - st.ok) / st.total) * 100) : 0}%`;
+}
+
+async function measureSamples(count = 3) {
+  const samples = [];
+  for (let i = 0; i < count; i++) {
+    const t0 = performance.now();
+    try { await fetchWithTimeout(`https://api.ipify.org?format=json&t=${Date.now()}_${i}`, 3000); samples.push(Math.round(performance.now() - t0)); } catch (_) {}
+  }
+  const lossTotal = updateCumulativeLoss(samples.length, count);
+  if (samples.length) updateSparkline(samples);
+  const successRate = `${samples.length}/${count}`;
+  if (!samples.length) return { min: null, max: null, avg: null, jitter: null, spread: null, successRate, lossTotal, rating: "غير متاح" };
+  const min = Math.min(...samples), max = Math.max(...samples), spread = max - min;
+  const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
+  let jitter = 0;
+  if (samples.length > 1) {
+    let diffSum = 0;
+    for (let i = 1; i < samples.length; i++) diffSum += Math.abs(samples[i] - samples[i - 1]);
+    jitter = Math.round(diffSum / (samples.length - 1));
+  }
+  return { min, max, avg, jitter, spread, successRate, lossTotal, rating: classifyLatency(avg) };
+}
+
+function detectChanges(prev, curr) {
+  if (!prev) return ["هذا أول فحص محفوظ على هذا الجهاز."];
+  const diffs = [];
+  if (prev.ip !== curr.ip) diffs.push(`تغيّر IP الخارجي من (${prev.ip}) إلى (${curr.ip})`);
+  if (prev.isp !== curr.isp) diffs.push(`تغيّر المزود من (${prev.isp}) إلى (${curr.isp})`);
+  if (prev.location !== curr.location) diffs.push(`تغيّر الموقع من (${prev.location}) إلى (${curr.location})`);
+  return diffs.length ? diffs : ["لا يوجد تغيّر منذ الفحص السابق."];
+}
+
+async function fetchGeoDetails(notes) {
+  try {
+    const res = await fetchWithTimeout("https://ipwho.is/?lang=ar", 4000);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.ip && d.success !== false) {
+        const asn = d.connection?.asn ? `AS${d.connection.asn} ` : "";
+        return { source: "ipwho.is", ip: d.ip, isp: d.connection?.isp || "غير متوفر", org: `${asn}${d.connection?.org || "غير متوفر"}`.trim(), location: [d.city, d.region, d.country].filter(Boolean).join("، ") || "غير متوفر", timezone: d.timezone?.id || "غير متوفر" };
+      }
+    }
+  } catch (_) {}
+  try {
+    const res = await fetchWithTimeout("https://ipinfo.io/json", 4000);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.ip) return { source: "ipinfo.io", ip: d.ip, isp: d.org || "غير متوفر", org: d.org || "غير متوفر", location: [d.city, d.region, d.country].filter(Boolean).join("، ") || "غير متوفر", timezone: d.timezone || "غير متوفر" };
+    }
+  } catch (_) {}
+  try {
+    const res = await fetchWithTimeout("https://api.ipify.org?format=json", 4000);
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.ip) { notes.push("تم جلب عنوان IP فقط."); return { source: "api.ipify.org", ip: d.ip, isp: "غير متوفر", org: "غير متوفر", location: "غير متوفر", timezone: "غير متوفر" }; }
+    }
+  } catch (_) { notes.push("تعذر الوصول إلى خدمات الشبكة."); }
+  return null;
+}
+
+function saveHistoryEntry(snap) {
+  try {
+    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    list.unshift({ checkedAt: snap.checkedAt, ip: snap.ip, isp: snap.isp, avgMs: snap.latency.avg, jitterMs: snap.latency.jitter, device: snap.device, note: snap.note || "" });
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15)));
+  } catch (_) {}
+}
+
+function renderHistory() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) {}
+  const container = document.getElementById("history_list"), selA = document.getElementById("diff_a"), selB = document.getElementById("diff_b");
+  if (!list.length) { container.innerHTML = `<div class="box-val">لا يوجد سجل محفوظ بعد.</div>`; selA.innerHTML = ""; selB.innerHTML = ""; return; }
+  const opts = list.map((it, i) => `<option value="${i}">#${i + 1} - ${it.checkedAt}${it.note ? " (" + it.note + ")" : ""}</option>`).join("");
+  selA.innerHTML = opts; selB.innerHTML = opts;
+  if (list.length > 1) selB.selectedIndex = 1;
+  container.innerHTML = list.map((item, idx) => `
+    <div class="history-item">
+      <div class="row row-inline">
+        <div class="lbl-sm">#${idx + 1}</div>
+        <div class="box-val">${item.checkedAt}${item.note ? " — " + item.note : ""}</div>
+        <div class="box-mini ltr">${item.avgMs !== null ? item.avgMs + " ms" : "N/A"}</div>
+      </div>
+      <div class="row row-inline">
+        <div class="box-val ltr">${maskValue(item.ip)}</div>
+        <div class="box-val ltr">${item.isp}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function compareSnapshots() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) {}
+  const a = list[Number(document.getElementById("diff_a").value)], b = list[Number(document.getElementById("diff_b").value)];
+  if (!a || !b) { setBox("diff_result", "يلزم وجود فحصين على الأقل للمقارنة."); return; }
+  const dAvg = (a.avgMs ?? 0) - (b.avgMs ?? 0), dJit = (a.jitterMs ?? 0) - (b.jitterMs ?? 0);
+  setBox("diff_result", [
+    `IP: ${a.ip === b.ip ? "متطابق" : `${maskValue(b.ip)} ← ${maskValue(a.ip)}`}`,
+‎    `المزود: ${a.isp === b.isp ? "متطابق" : `${b.isp} ← ${a.isp}`}`,
+‎    `فرق المتوسط: ${dAvg > 0 ? "+" : ""}${dAvg} ms`,
+‎    `فرق التذبذب: ${dJit > 0 ? "+" : ""}${dJit} ms`
+  ].join("  |  "));
+}
+
+function exportHistoryCsv() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) {}
+  if (!list.length) { setBox("status_bar", "لا يوجد سجل لتصديره."); return; }
+  const rows = [["checked_at", "note", "ip", "isp", "avg_ms", "jitter_ms", "device"], ...list.map(i => [i.checkedAt, i.note || "", maskValue(i.ip), i.isp, i.avgMs ?? "", i.jitterMs ?? "", i.device || ""])];
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = `net-history-${dateStr}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+function clearHistory() {
+  try { localStorage.removeItem(HISTORY_KEY); localStorage.removeItem(SPARK_KEY); localStorage.removeItem(STATS_KEY); } catch (_) {}
+  renderHistory();
+  setBox("status_bar", "تم مسح السجل وإحصاءات الاستقرار.");
+}
+
+function renderClientInfo() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  setBox("c_device", detectDevice());
+  setBox("c_online", navigator.onLine ? "متصل" : "غير متصل");
+  setBox("c_nettype", String(conn?.effectiveType || conn?.type || "غير متاح"));
+  setBox("c_lang", navigator.language || "غير معروف");
+  setBox("c_touch", `${navigator.maxTouchPoints || 0} نقاط`);
+  setBox("c_tz", Intl.DateTimeFormat().resolvedOptions().timeZone || "غير معروف");
+  setBox("c_screen", `${window.screen.width}×${window.screen.height} (DPR ${window.devicePixelRatio || 1})`);
+  setBox("c_ua", navigator.userAgent || "غير متاح");
+}
+
+async function runDiagnostics(manual = false) {
+  if (manual && soundEnabled) playDialupHandshake();
+  const deviceName = detectDevice();
+  const note = (document.getElementById("session_note").value || "").trim();
+  setBox("f_device", deviceName);
+  setBox("status_bar", "جاري فحص الشبكة ومراحل الاتصال...");
+  const notes = [];
+  const tDns0 = performance.now();
+  let stageDnsMs = null;
+  const [geo, dual, latency] = await Promise.all([
+    fetchGeoDetails(notes),
+    checkDualStack(),
+    measureSamples(3),
+    querySingleResolver("google", "example.com", "A", false).then(() => { stageDnsMs = Math.round(performance.now() - tDns0); }).catch(() => {})
+  ]);
+  const ip = geo?.ip || dual.v6 || dual.v4 || "غير متوفر";
+  const ipType = ip !== "غير متوفر" ? (ip.includes(":") ? "IPv6" : "IPv4") : "غير معروف";
+  const status = geo ? (geo.isp !== "غير متوفر" ? "متصل (نشط)" : "متصل (جزئي)") : "غير متصل";
+  const routingHint = analyzeRoutingHint(geo?.isp || "", geo?.org || "");
+  const previous = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) { return null; } })();
+  const currentSnapshot = {
+    checkedAt: new Date().toLocaleString("ar-SA"),
+    note, status, source: geo?.source || "لا يوجد", device: deviceName,
+    ip, ipType, dualStack: dual, stageDnsMs,
+    isp: geo?.isp || "غير متوفر", org: geo?.org || "غير متوفر", routingHint,
+    location: geo?.location || "غير متوفر", timezone: geo?.timezone || "غير متوفر",
+    latency, partialIssues: notes
+  };
+  const changes = detectChanges(previous, currentSnapshot);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(currentSnapshot)); } catch (_) {}
+  saveHistoryEntry(currentSnapshot);
+  lastReport = { ...currentSnapshot, changes };
+  render();
+  renderHistory();
+  if (manual && soundEnabled && geo) playConnectChime();
+  setBox("status_bar", `تم التحديث: ${currentSnapshot.checkedAt}`);
+}
+
+function buildExportObject() {
+  if (!lastReport) return {};
+  return {
+    ...lastReport,
+    ip: maskValue(lastReport.ip),
+    dualStack: { v4: maskValue(lastReport.dualStack?.v4 || "غير متاح"), v6: maskValue(lastReport.dualStack?.v6 || "غير متاح"), prefer: lastReport.dualStack?.prefer || "غير معروف" },
+    location: maskSensitive ? "***" : lastReport.location,
+    masked: maskSensitive,
+    domainLookup: lastDomainLookup,
+    extraDns: lastExtraDns,
+    dnsCompare: lastDnsCompare,
+    dohCheck: lastDohCheck,
+    speedProbe: lastSpeedProbe,
+    latencyMatrix: lastMatrix
+  };
+}
+
+function updateJsonView() {
+  if (!lastReport) return;
+  document.getElementById("json_pre").textContent = JSON.stringify(buildExportObject(), null, 2);
+}
+
+function render() {
+  if (!lastReport) return;
+  const r = lastReport;
+  setBox("f_status", r.status);
+  setBox("f_prefer", r.dualStack?.prefer || "-");
+  setBox("f_ip", maskValue(r.ip));
+  setBox("f_type", r.ipType);
+  setBox("f_v4", r.dualStack?.v4 ? maskValue(r.dualStack.v4) : "غير متاح");
+  setBox("f_v6", r.dualStack?.v6 ? maskValue(r.dualStack.v6) : "غير متاح");
+  setBox("f_device", r.device);
+  setBox("f_isp", r.isp);
+  setBox("f_routing", r.routingHint || "-");
+  setBox("f_loc", maskSensitive ? "***" : r.location);
+  setBox("f_org", r.org);
+  setBox("f_source", r.source);
+  setBox("f_tz", r.timezone);
+  setBox("f_mask", maskSensitive ? "مفعل" : "متوقف");
+  setBox("f_avg", r.latency.avg !== null ? `${r.latency.avg} ms` : "غير متاح");
+  setBox("f_spread", r.latency.spread !== null ? `${r.latency.spread} ms` : "-");
+  setBox("f_min", r.latency.min !== null ? `${r.latency.min} ms` : "غير متاح");
+  setBox("f_max", r.latency.max !== null ? `${r.latency.max} ms` : "غير متاح");
+  setBox("f_jitter", r.latency.jitter !== null ? `${r.latency.jitter} ms` : "غير متاح");
+  setBox("f_success", r.latency.successRate || "0/3");
+  setBox("f_loss", r.latency.lossTotal || "0%");
+  setBox("f_rating", r.latency.rating);
+  updateQualityBar(r.latency.avg, r.latency.jitter, r.latency.lossTotal);
+  setBox("f_time", r.checkedAt);
+  setBox("f_stage_dns", r.stageDnsMs !== null ? `${r.stageDnsMs} ms` : "-");
+  setBox("f_stage_http", r.latency.avg !== null ? `${r.latency.avg} ms` : "-");
+  setBox("f_chg_short", r.changes[0] || "-");
+  setBox("f_notes_short", r.partialIssues.length ? r.partialIssues[0] : "بدون ملاحظات");
+  setBox("f_mode", maskSensitive ? "مخفي" : "قياسي");
+  document.getElementById("changes_boxes").innerHTML = r.changes.map(c => `<div class="row row-inline"><div class="box-val">${c}</div></div>`).join("");
+  const noteItems = r.partialIssues.length ? r.partialIssues : ["لا توجد ملاحظات اتصال."];
+  document.getElementById("notes_boxes").innerHTML = noteItems.map(n => `<div class="row row-inline"><div class="box-val">${n}</div></div>`).join("");
+  updateJsonView();
+}
+
+function toggleMask() { maskSensitive = !maskSensitive; render(); renderHistory(); }
+
+function toggleAutoRefresh() {
+  const btn = document.getElementById("auto_btn");
+  if (autoTimer) {
+    clearInterval(autoTimer); autoTimer = null; btn.textContent = "تلقائي: إيقاف";
+    setBox("status_bar", "تم إيقاف الفحص التلقائي.");
+  } else {
+    autoTimer = setInterval(() => runDiagnostics(false), 30000); btn.textContent = "تلقائي: 30ث";
+    setBox("status_bar", "تم تفعيل الفحص التلقائي كل 30 ثانية.");
+  }
+}
+
+async function copySupportSummary() {
+  if (!lastReport) return;
+  const r = lastReport;
+  const lines = [
+‎    `تقرير فحص الشبكة (${r.checkedAt})${r.note ? " | ملاحظة: " + r.note : ""}`,
+‎    `الحالة: ${r.status} | Dual-Stack: ${r.dualStack?.prefer || "-"}`,
+    `IP: ${maskValue(r.ip)} (${r.ipType})`,
+‎    `المزود: ${r.isp} | الجهة: ${r.org}`,
+‎    `التوجيه: ${r.routingHint}`,
+‎    `الموقع: ${maskSensitive ? "***" : r.location}`,
+‎    `الاستجابة: متوسط ${r.latency.avg ?? "-"} ms | أدنى ${r.latency.min ?? "-"} | أعلى ${r.latency.max ?? "-"} | تذبذب ${r.latency.jitter ?? "-"} ms | نجاح ${r.latency.successRate} | فقدان ${r.latency.lossTotal}`,
+‎    `المراحل: DoH DNS ${r.stageDnsMs ?? "-"} ms | HTTP ${r.latency.avg ?? "-"} ms`,
+‎    `الجهاز: ${r.device}`
+  ];
+  try { await navigator.clipboard.writeText(lines.join("\n")); setBox("status_bar", "تم نسخ ملخص الدعم الفني."); } catch (_) { setBox("status_bar", "تعذر النسخ التلقائي."); }
+}
+
+async function copyReport() {
+  if (!lastReport) return;
+  try { await navigator.clipboard.writeText(JSON.stringify(buildExportObject(), null, 2)); setBox("status_bar", "تم نسخ تقرير JSON."); } catch (_) { setBox("status_bar", "تعذر النسخ التلقائي."); }
+}
+
+function downloadReport() {
+  if (!lastReport) return;
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const blob = new Blob([JSON.stringify(buildExportObject(), null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = `net-report-${dateStr}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+renderFavoriteDomains();
+renderClientInfo();
+runDiagnostics(false);
+</script>
+</body>
+</html>
